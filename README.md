@@ -10,8 +10,9 @@ and export one JSON report for your monitoring job.
 
 [Русский](README.ru.md) · [Operations](docs/operations.md) · [Test evidence](docs/verification.md) · [Migration from 1.x](docs/operations.md#migrating-from-1x)
 
-**2.0.0-rc.1** is a release candidate. Start with a preview. Deletion is
-irreversible. Existing 1.x jobs require manual review before upgrading.
+**[v2.0.0-rc.1](https://github.com/andrchq/autoclean/releases/tag/v2.0.0-rc.1)**
+is available as a pre-release for testing. Start with a preview. Deletion
+is irreversible. Review existing 1.x jobs before upgrading.
 
 ![Arrow keys select a preview of three package archives on Ubuntu](docs/demo.gif)
 
@@ -33,8 +34,11 @@ action with a narrow scope.
 
 ## Quick start
 
-Run these commands as a regular user in a reviewed checkout or a verified,
-unpacked archive.
+Download `autoclean-2.0.0-rc.1.tar.gz` and `SHA256SUMS` from the
+[pre-release](https://github.com/andrchq/autoclean/releases/tag/v2.0.0-rc.1).
+[Verify and unpack the archive](docs/operations.md#install-a-specific-build).
+Run these commands as a regular user from the extracted directory or a
+reviewed checkout.
 
 ```bash
 ./autoclean --version
@@ -56,10 +60,10 @@ diffutils. Optional probes use distribution tools and local service clients.
 See [tested environments](#tested-linux-environments).
 
 ```bash
-./install.sh --user --version 2.0.0-rc.1
-export PATH="$HOME/.local/bin:$PATH"
-autoclean --help
-autoclean --dry-run --json
+./install.sh --user --version 2.0.0-rc.1 &&
+  export PATH="$HOME/.local/bin:$PATH" &&
+  autoclean --help &&
+  autoclean --dry-run --json
 ```
 
 The version argument checks the local source and never downloads anything.
@@ -160,6 +164,7 @@ unverified cases and CI scope.
 
 Read [the exact boundaries](docs/operations.md#cleanup-boundaries) before
 enabling changes. See [SECURITY.md](SECURITY.md) for the threat model.
+[Report suspected vulnerabilities or unexpected data loss privately](https://github.com/andrchq/autoclean/security/advisories/new).
 
 ## Configuration
 

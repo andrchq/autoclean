@@ -9,9 +9,10 @@
 
 [English](README.md) · [Инструкции для администратора](docs/operations.md) · [Проверки](docs/verification.md) · [Переход с 1.x](docs/operations.md#migrating-from-1x)
 
-**2.0.0-rc.1** — кандидат в релиз. Начните с просмотра. Восстановление
-удалённых данных не предусмотрено. Перед обновлением с 1.x вручную проверьте
-старые задания.
+**[v2.0.0-rc.1](https://github.com/andrchq/autoclean/releases/tag/v2.0.0-rc.1)**
+опубликован как предварительный выпуск для тестирования. Начните с просмотра.
+Восстановление удалённых данных не предусмотрено. Перед обновлением с 1.x
+вручную проверьте старые задания.
 
 ![Просмотр трёх архивов пакетов в терминале Ubuntu](docs/demo.gif)
 
@@ -33,8 +34,11 @@
 
 ## Быстрый старт
 
-Из проверенной копии репозитория или распакованного архива запустите от
-обычного пользователя следующие команды.
+Скачайте `autoclean-2.0.0-rc.1.tar.gz` и `SHA256SUMS` со
+[страницы выпуска](https://github.com/andrchq/autoclean/releases/tag/v2.0.0-rc.1).
+[Проверьте и распакуйте архив](docs/operations.md#install-a-specific-build).
+Выполните команды от обычного пользователя в распакованном каталоге или
+в проверенной копии репозитория.
 
 ```bash
 ./autoclean --version
@@ -55,10 +59,10 @@ GNU coreutils и util-linux. Для установки также нужны fin
 Проверки служб используют локальные клиенты при их наличии.
 
 ```bash
-./install.sh --user --version 2.0.0-rc.1
-export PATH="$HOME/.local/bin:$PATH"
-autoclean --help --lang ru
-autoclean --dry-run --json
+./install.sh --user --version 2.0.0-rc.1 &&
+  export PATH="$HOME/.local/bin:$PATH" &&
+  autoclean --help --lang ru &&
+  autoclean --dry-run --json
 ```
 
 Флаг `--version` сверяет версию локальной копии. Установщик ничего не загружает.
@@ -150,6 +154,8 @@ ssh my-vps /usr/local/bin/autoclean --analyze --json
 
 Подробности приведены в [описании ограничений](docs/operations.md#cleanup-boundaries)
 и [политике безопасности](SECURITY.md).
+Об уязвимости или неожиданной потере данных
+[сообщите приватно](https://github.com/andrchq/autoclean/security/advisories/new).
 
 ## Конфигурация
 

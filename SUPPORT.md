@@ -6,8 +6,9 @@ or `autoclean --help`. Reports in either language are welcome.
 ## Choose a channel
 
 - **Unexpected deletion, unsafe paths or suspected privilege escalation**
-  — Stop the job, pause any schedule that runs it and follow
-  [SECURITY.md](SECURITY.md) privately. Preserve relevant records locally.
+  — Stop the job, pause its schedules and preserve relevant records locally.
+  Follow [SECURITY.md](SECURITY.md) and
+  [report the problem privately](https://github.com/andrchq/autoclean/security/advisories/new).
   Do not repeat the operation to collect evidence.
 - **Incorrect output, installation problems or crashes** — Search
   [existing issues](https://github.com/andrchq/autoclean/issues), then open

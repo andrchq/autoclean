@@ -2,27 +2,44 @@
 
 ## Install a specific build
 
-Use a fresh private directory and a trusted copy of the exact source you
-intend to run. The release builder produces an archive and a separate
-`SHA256SUMS`. Compare the archive's digest with a value obtained through an
-independent, trusted channel **before extracting or running anything**.
-A checksum delivered with the same download can detect corruption but
-cannot authenticate the publisher. This candidate has no published tag or
-signature.
+The [v2.0.0-rc.1 pre-release](https://github.com/andrchq/autoclean/releases/tag/v2.0.0-rc.1)
+was published on 1 January 2027. As a regular user, download both files
+into a new private directory and open that directory in your terminal.
+
+- [autoclean-2.0.0-rc.1.tar.gz](https://github.com/andrchq/autoclean/releases/download/v2.0.0-rc.1/autoclean-2.0.0-rc.1.tar.gz)
+- [SHA256SUMS](https://github.com/andrchq/autoclean/releases/download/v2.0.0-rc.1/SHA256SUMS)
+
+GitHub's automatic **Source code** archives have different contents and
+checksums. The published tag and release archive are unsigned. A checksum
+from the same source can detect corruption but cannot authenticate the
+publisher. **Before extracting anything**, compare the following output
+with a digest obtained through an independent, trusted channel.
 
 ```bash
 sha256sum autoclean-2.0.0-rc.1.tar.gz
-sha256sum --strict --check SHA256SUMS
-tar -xzf autoclean-2.0.0-rc.1.tar.gz
-cd autoclean-2.0.0-rc.1
-sha256sum --strict --check SHA256SUMS
-./install.sh --user --version 2.0.0-rc.1
-export PATH="$HOME/.local/bin:$PATH"
-autoclean --version
-autoclean --dry-run --json
 ```
 
-Stop on any mismatch. The second manifest covers the individual files.
+Once the digest matches, check the downloaded manifest, unpack the archive
+and check the second manifest inside it. If any step fails, investigate
+before continuing.
+
+```bash
+sha256sum --strict --check SHA256SUMS &&
+  tar -xzf autoclean-2.0.0-rc.1.tar.gz &&
+  cd autoclean-2.0.0-rc.1 &&
+  sha256sum --strict --check SHA256SUMS
+```
+
+From the verified directory, run `./autoclean --dry-run --safe` without
+installing, or install a personal copy and check the result.
+
+```bash
+./install.sh --user --version 2.0.0-rc.1 &&
+  export PATH="$HOME/.local/bin:$PATH" &&
+  autoclean --version &&
+  autoclean --dry-run --json
+```
+
 `--version` must match `VERSION` exactly, without a leading `v`. It selects no
 network source. The installer checks the manifest again when present and
 verifies the staged payload before publishing it. A Git checkout has no
