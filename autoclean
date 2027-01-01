@@ -1,0 +1,67 @@
+#!/bin/bash -p
+# The CLI is the only public entry point. Never fetch code or invoke sudo.
+set -uo pipefail
+umask 077
+unset CDPATH BASH_ENV ENV GLOBIGNORE
+if ((EUID == 0)); then export PATH=/usr/sbin:/usr/bin:/sbin:/bin; fi
+export LC_ALL=C.UTF-8
+if ((BASH_VERSINFO[0] < 4 || (BASH_VERSINFO[0] == 4 && BASH_VERSINFO[1] < 4))); then
+  printf '%s\n' 'autoclean requires Bash 4.4+' >&2
+  exit 3
+fi
+self=$(/usr/bin/realpath -e -- "${BASH_SOURCE[0]}") || exit 3
+readonly base=${self%/*}
+# Pin the installation before reading the version, modules or policy. An
+# updater uses the same inode and cannot replace a live installation.
+exec {session_fd}<"$base" || exit 3
+startup_error=''
+if ! type -P flock >/dev/null; then
+  startup_error=dependency
+elif ! flock -n "$session_fd" || [[ ! $base -ef /proc/self/fd/$session_fd ]]; then
+  startup_error=busy
+fi
+# shellcheck source=lib/runtime.sh
+source "/proc/self/fd/$session_fd/lib/runtime.sh" || exit 3
+if [[ -n $startup_error ]]; then
+  json=false language=en
+  for option in "$@"; do
+    [[ $option != --json ]] || json=true
+    [[ $option != ru ]] || language=ru
+  done
+  [[ $startup_error != busy ]] || fatal 4 busy
+  fatal 3 dependency flock
+fi
+version=$(<"$base/VERSION") || exit 3
+[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+[-.+a-zA-Z0-9]*$ ]] || exit 3
+readonly version
+
+# shellcheck source=lib/cli.sh
+source "$base/lib/cli.sh" || exit 3
+
+parse_cli "$@"
+case $mode in
+  version)
+    if $json; then printf '{"schema":1,"version":"%s"}\n' "$version"; else printf 'autoclean %s\n' "$version"; fi
+    exit 0
+    ;;
+  help)
+    if $json; then
+      require_tools python3
+      usage | python3 -ISB -c 'import json,sys; print(json.dumps({"schema":1,"help":sys.stdin.read()}))' || exit 3
+    else usage; fi
+    exit 0
+    ;;
+esac
+begin_session
+# shellcheck source=lib/actions.sh
+source "$base/lib/actions.sh" || fatal 3 dependency actions
+# shellcheck source=lib/report.sh
+source "$base/lib/report.sh" || fatal 3 dependency report
+# shellcheck source=lib/ui.sh
+source "$base/lib/ui.sh" || fatal 3 dependency ui
+# shellcheck source=lib/schedule.sh
+source "$base/lib/schedule.sh" || fatal 3 dependency schedule
+
+init_display
+if [[ $mode == interactive ]]; then menu; else run_session; fi
+exit "$status"

@@ -1,0 +1,134 @@
+.TH AUTOCLEAN 1 "2027-01-01" "autoclean" "System maintenance"
+.SH NAME
+autoclean \- inspect Linux disk pressure and preview or apply maintenance actions
+.SH SYNOPSIS
+.B autoclean
+.RI [ mode ]
+.RI [ actions ]
+.RI [ options ]
+.SH DESCRIPTION
+With no arguments, open the menu when both standard input and output are
+terminals. Otherwise show a read-only preview. No implicit sudo, installation
+or self-update takes place. Changes cannot be undone.
+.SH MODES
+.TP
+.BR \-\-analyze ", " \-\-audit
+Add a metadata survey, inode usage, possible unused packages and local service
+reports. Large files and package names are observations only.
+.TP
+.B \-\-dry\-run
+Show planned actions and allocated file blocks. This is the default.
+.TP
+.B \-\-interactive
+Open the menu. Use arrows or j and k to move, Enter to select and q to go back.
+.TP
+.B \-\-apply
+Execute only named actions as root. Mutually exclusive with preview and analysis.
+.SH ACTIONS
+.TP
+.B \-\-safe
+Select both cache and temporary-file actions.
+.TP
+.B \-\-cache
+Old recognized archives in the default APT, DNF or pacman cache.
+Keep the two most recently modified pacman archives per package.
+.TP
+.B \-\-tmp
+Only old, root-owned disposable files with simple names ending in .tmp in
+.I /var/tmp/autoclean\-expired
+(mode 0700, root). Shared temporary directories are never swept.
+.TP
+.BR \-\-rotated\-logs " [" \-\-confirm\-logs ]
+Compressed numbered rotations of selected system logs.
+.TP
+.BR \-\-crash\-dumps " [" \-\-confirm\-dumps ]
+Old compressed systemd core files.
+.TP
+.BR \-\-journal " [" \-\-confirm\-journal ]
+Remove old archived system journals for the local machine only.
+Check the archive state, last entry time and file lease.
+Keep active, user and mixed-age journals.
+.TP
+.BR \-\-docker\-builder " [" \-\-confirm\-docker ]
+Ask the local Docker engine to prune dangling build cache with until=168h.
+No volume, image or container removal command is issued.
+.PP
+Each corresponding confirmation is mandatory with
+.BR \-\-apply .
+Docker savings are unknown and excluded from file estimates.
+.SH OPTIONS
+.TP
+.BI \-\-config " FILE"
+Load a UTF-8 data file with one key=value per line. Use option names with
+underscores for dashes. Only language, display settings, limits, retention
+and exclusions are allowed. The command line overrides scalar settings.
+.TP
+.BI \-\-exclude " PATH"
+Exclude an absolute path and descendants. Repeatable. No glob expansion.
+Overlapping journal exclusions block vacuum. Any exclusion blocks Docker prune.
+.TP
+.BI \-\-lang " en|ru"
+English (default) or Russian.
+.TP
+.B \-\-no\-color
+Disable colors. Setting NO_COLOR has the same effect.
+.TP
+.B \-\-json
+Write one JSON document to standard output. Diagnostics use standard error.
+.TP
+.BI \-\-cache\-age\-days " N"
+Minimum age in days, 1 to 3650. Default 30.
+.TP
+.BI \-\-tmp\-age\-days " N"
+Minimum age in days. Default 14.
+.TP
+.BI \-\-rotated\-log\-age\-days " N"
+Minimum age in days. Default 30.
+.TP
+.BI \-\-dump\-age\-days " N"
+Minimum age in days. Default 30.
+.TP
+.BI \-\-journal\-max\-age " Nd"
+Archive retention, 1d to 3650d. Default 30d.
+.TP
+.BI \-\-min\-large\-size " SIZE"
+Report threshold with K, M, G or T binary suffix. Default 500M.
+.TP
+.BI \-\-active\-log\-min\-size " SIZE"
+Report threshold for syslog, kern.log and their .1 rotations. Default 100M.
+.TP
+.BI \-\-large\-file\-limit " N"
+Limit ranked lists and previews to 1 through 100 rows. Default 10.
+This only limits display. Applying covers all eligible candidates.
+.TP
+.BR \-h ", " \-\-help
+Show help.
+.TP
+.BR \-v ", " \-\-version
+Print version.
+.SH FILES
+No configuration file is loaded implicitly. Use
+.B \-\-config
+to select a trusted regular file owned by root or the caller, with no
+symlink components or group or other writes. The configuration cannot
+grant consent or specify cleanup targets.
+.SH SAFETY
+Use a trusted system installation for privileged work. File actions stay
+on the root mount. An incomplete preflight blocks the run. Review any
+partial changes before retrying. Cleanup cannot be undone.
+.SH EXIT STATUS
+0 completed, 1 incomplete, 2 invalid input or missing consent,
+3 runtime or privilege error, 4 busy. Signals HUP, INT and TERM
+produce 129, 130 and 143 respectively. Check for partial changes.
+.SH EXAMPLES
+.nf
+autoclean \-\-analyze \-\-json
+autoclean \-\-dry\-run \-\-safe
+autoclean \-\-dry\-run \-\-journal \-\-journal\-max\-age 60d
+.fi
+.SH LICENSE
+MIT License. See lib/autoclean/LICENSE under the installation prefix.
+.SH SEE ALSO
+.BR df (1),
+.BR journalctl (1),
+.BR systemd.timer (5)

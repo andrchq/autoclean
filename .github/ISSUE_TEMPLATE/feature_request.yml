@@ -1,0 +1,33 @@
+name: Feature request
+description: Describe a server maintenance task and how to verify the result.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [roadmap](https://github.com/andrchq/autoclean/blob/main/ROADMAP.md)
+        and existing issues first. Keep sensitive data out of examples.
+        For suspected vulnerabilities, use [SECURITY.md](https://github.com/andrchq/autoclean/blob/main/SECURITY.md).
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Describe the environment, your current workflow and where it falls short.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a good result look like?
+      description: Include an example of the expected preview or report and how to check the result.
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Safety and permissions
+      description: What must stay untouched? Which actions should require separate consent? Mention any permissions needed.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Existing tools or workarounds
+      description: What else have you considered, and what trade-offs matter to you?

@@ -1,0 +1,48 @@
+name: Release artifacts
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check version, build twice and install the verified archive
+        run: |
+          version=$(cat VERSION)
+          if [[ $GITHUB_REF_TYPE == tag ]]; then
+            [[ $GITHUB_REF_NAME == "v$version" ]]
+          fi
+          make dist verify
+          cp dist/SHA256SUMS "$RUNNER_TEMP/first"
+          make dist verify
+          cmp dist/SHA256SUMS "$RUNNER_TEMP/first"
+          cat dist/SHA256SUMS
+          testdir=$(mktemp -d)
+          tar -xzf "dist/autoclean-$version.tar.gz" -C "$testdir"
+          cd "$testdir/autoclean-$version"
+          sha256sum --strict --check SHA256SUMS
+          cmp "$GITHUB_WORKSPACE/LICENSE" LICENSE
+          ./install.sh --prefix "$testdir/trial" --version "$version"
+          cmp LICENSE "$testdir/trial/lib/autoclean/LICENSE"
+          "$testdir/trial/bin/autoclean" --version
+          "$testdir/trial/bin/autoclean" --dry-run --json | python3 -m json.tool >/dev/null
+          "$testdir/trial/bin/autoclean-uninstall"
+          test ! -e "$testdir/trial/lib/autoclean"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name != 'pull_request'
+        with:
+          name: autoclean-${{ github.sha }}
+          path: |
+            dist/autoclean-*.tar.gz
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14

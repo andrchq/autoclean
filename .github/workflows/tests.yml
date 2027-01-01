@@ -1,0 +1,25 @@
+name: Tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        distro: ['ubuntu:24.04', 'debian:13-slim', 'almalinux:9', 'rockylinux:9', 'fedora:45', 'archlinux:base']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build a disposable test image
+        env:
+          DISTRO: ${{ matrix.distro }}
+        run: docker build --pull --build-arg "DISTRO=$DISTRO" -t autoclean-test -f tests/Dockerfile .
+      - name: Test as root and a regular user without host mounts
+        run: |
+          docker run --rm --network none --read-only --tmpfs /tmp:exec,mode=1777 \
+            --security-opt=no-new-privileges --pids-limit 256 autoclean-test

@@ -1,0 +1,11 @@
+[Unit]
+Description=Preview autoclean maintenance candidates weekly
+
+[Timer]
+OnCalendar=Sun *-*-* 04:15:00
+RandomizedDelaySec=15min
+Persistent=true
+Unit=autoclean.service
+
+[Install]
+WantedBy=timers.target
