@@ -1,0 +1,44 @@
+name: Bug report
+description: Report incorrect output, installation problems or other unexpected behavior.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For possible data loss or a security issue, stop here and follow
+        [SECURITY.md](https://github.com/andrchq/autoclean/blob/main/SECURITY.md) privately.
+        Do not repeat a cleanup on a live host. English and Russian are welcome.
+  - type: input
+    id: version
+    attributes:
+      label: autoclean version or commit
+      description: Use the release or source revision if the installation failed.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include Linux distribution and release, Bash version, install method, privilege level and how you ran the command.
+      placeholder: Debian, Bash version, local checkout, regular user over SSH
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Prefer a read-only command or describe a disposable fixture. Replace identifying names and paths.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+      description: Include the exit status if known. What did you expect to see?
+    validations:
+      required: true
+  - type: textarea
+    id: excerpt
+    attributes:
+      label: Redacted output
+      description: Paste only the relevant lines. Remove hostnames, private paths, account details and tokens.
+      render: text

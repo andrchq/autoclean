@@ -1,0 +1,20 @@
+[Unit]
+Description=Preview autoclean maintenance candidates
+After=local-fs.target
+ConditionFileIsExecutable=/usr/local/bin/autoclean
+StartLimitIntervalSec=5min
+StartLimitBurst=3
+
+[Service]
+Type=exec
+ExecStart=/usr/local/bin/autoclean --dry-run --safe --json
+UMask=0077
+Nice=10
+IOSchedulingClass=idle
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=full
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX
+RestartForceExitStatus=4
+RestartSec=60s

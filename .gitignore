@@ -1,0 +1,12 @@
+/OSS_APPLICATION.md
+/dist/
+/.lab-*/
+/.venv/
+*.log
+*.swp
+*~
+__pycache__/
+*.py[cod]
+.DS_Store
+.idea/
+.vscode/

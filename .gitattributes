@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.gif binary
+OSS_APPLICATION.md export-ignore
+.lab-* export-ignore

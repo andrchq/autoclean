@@ -1,0 +1,5 @@
+# System crontab format for /etc/cron.d/autoclean (root:root, 0644).
+# Leave output to cron mail. Check local mail delivery and access first.
+SHELL=/bin/sh
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+15 4 * * 0 root /usr/local/bin/autoclean --dry-run --safe --no-color
