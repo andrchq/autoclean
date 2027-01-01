@@ -1,9 +1,10 @@
 # autoclean 2.0.0-rc.1
 
-**Unpublished candidate for administrator testing.** The previous script
-identified itself as 1.2.2. Version 2 changes the execution contract, command
-name and installation layout. The prerelease suffix leaves room for operator
-feedback and further checks before a stable release.
+**[Pre-release published on 1 January 2027](https://github.com/andrchq/autoclean/releases/tag/v2.0.0-rc.1)**
+
+Compared with 1.2.2, this candidate changes the command name, installation
+layout and rules for starting cleanup. Review existing schedules before
+upgrading.
 
 ## Start here
 
@@ -37,17 +38,27 @@ confirmation. Deletion has no undo.
   inaccessible file, an unavailable lease or a busy archive can prevent
   cleanup. Automated jobs should treat exit 1 as incomplete and 4 as busy.
 
-## Candidate files
+## Published files and verification
 
-`make dist verify` produces `dist/autoclean-2.0.0-rc.1.tar.gz` and
-`dist/SHA256SUMS` from a checkout. The archive has a second manifest
-covering the distributed files, including the [MIT License](LICENSE).
-Pull requests verify repeat builds, installation and the installed license
-without uploading artifacts. Tag and manual runs also store workflow
-artifacts. The workflow never publishes a GitHub release.
+The [pre-release](https://github.com/andrchq/autoclean/releases/tag/v2.0.0-rc.1)
+includes `autoclean-2.0.0-rc.1.tar.gz` and `SHA256SUMS`. The archive contains
+a second manifest covering the distributed files, including the
+[MIT License](LICENSE). The tag and archive are unsigned. This candidate
+ships without DEB or RPM packages.
 
-Before publication, check attribution for any reused material, enable private
-reporting, run the hosted workflows on the exact candidate revision and
-review the migration and data-loss boundaries. Publish a trusted digest
-through an independent channel. No signed release or distribution package
-is offered with this candidate.
+SHA-256 for the published `autoclean-2.0.0-rc.1.tar.gz` archive
+
+```text
+11b88dd39ce5412281c1659ccaab2920766cf19994c638b52c1136f964ed68cd
+```
+
+The annotated tag `v2.0.0-rc.1` points to
+[commit `013c345`](https://github.com/andrchq/autoclean/commit/013c3452bbf0ef3c03de557cc0408b5d69e69f1c).
+The [Linux container tests](https://github.com/andrchq/autoclean/actions/runs/53193058106)
+and [archive checks](https://github.com/andrchq/autoclean/actions/runs/53193058035)
+passed on that tag. The build job compared two builds, installed the
+verified archive, checked a JSON preview and removed the test installation.
+
+To reproduce the published build, run `make dist verify` in a clean checkout
+of that tag. The archive includes documentation, so a newer checkout of
+`main` can produce a different digest even when `VERSION` is unchanged.

@@ -1,10 +1,12 @@
 # Changelog
 
-Versions follow [Semantic Versioning](https://semver.org/). Dates below refer
-to local preparation or repository history. They do not imply a published
-GitHub release.
+Versions follow [Semantic Versioning](https://semver.org/). Release dates
+use UTC.
 
-## 2.0.0-rc.1 · Unreleased
+## [2.0.0-rc.1](https://github.com/andrchq/autoclean/releases/tag/v2.0.0-rc.1) · 2027-01-01 · Pre-release
+
+See the [release notes](RELEASE_NOTES.md) for the upgrade steps and
+[verify the archive](docs/operations.md#install-a-specific-build) before installation.
 
 ### Breaking changes
 

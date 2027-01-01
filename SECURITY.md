@@ -6,11 +6,14 @@ If a command removes unexpected data, stop the job, pause its schedules and
 preserve evidence privately. Avoid repeating a destructive operation. Use
 your normal incident response and restore procedures.
 
-Use [GitHub private vulnerability reporting](https://github.com/andrchq/autoclean/security/advisories/new)
-if it is available for this repository. If you cannot open that form, request
-a private reporting channel in a public issue with only the words “Private
-security contact requested”. Wait for a private channel before sharing any
-details. Do not send sensitive material to an unverified contact.
+Sign in to GitHub and [report the vulnerability privately](https://github.com/andrchq/autoclean/security/advisories/new).
+You can also select **Report a vulnerability** on the repository's
+[Security page](https://github.com/andrchq/autoclean/security). Keep details
+out of public issues, comments and pull requests.
+
+If you cannot access the form, open a public issue containing only “Private
+security contact requested”. Wait for a verified private channel before
+sharing any details.
 
 Include the version or revision, distribution, kernel and filesystem type,
 privilege level, expected and actual effects, and the smallest reproduction
@@ -25,8 +28,9 @@ guaranteed response time or commercial support.
 
 ## Versions
 
-The 2.0 candidate is the current review target. No stable 2.x security
-maintenance period has been announced. The original 1.x startup and cleanup
+The [v2.0.0-rc.1 pre-release](https://github.com/andrchq/autoclean/releases/tag/v2.0.0-rc.1)
+is the current review target. No stable 2.x security maintenance period
+has been announced. The original 1.x startup and cleanup
 risks are documented in the [audit](docs/AUDIT.md). Follow the
 [migration guide](docs/operations.md#migrating-from-1x) before replacing 1.x.
 
