@@ -8,7 +8,7 @@ RUN if command -v apt-get >/dev/null; then \
       apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
         bash coreutils diffutils findutils grep gzip make python3 tar util-linux; \
     elif command -v dnf >/dev/null; then \
-      dnf -y --allowerasing install bash coreutils diffutils findutils grep gzip make python3 tar util-linux; \
+      dnf -y install --allowerasing bash coreutils diffutils findutils grep gzip make python3 tar util-linux; \
     elif command -v pacman >/dev/null; then \
       pacman -Syu --noconfirm --needed bash coreutils diffutils findutils grep gzip make python tar util-linux; \
     else exit 1; fi
